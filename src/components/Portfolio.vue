@@ -2,11 +2,13 @@
 import { ref, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { supabase } from '../supabase';
-import { Code2, Trophy, Layers, Star, GitFork, Users, BookOpen } from 'lucide-vue-next';
+import { Code2, Trophy, Layers, Star, GitFork, Users, BookOpen, Globe } from 'lucide-vue-next';
 
 import ProjectsTab from './portfolio/ProjectsTab.vue';
+import CompletedProjectsTab from './portfolio/CompletedProjectsTab.vue';
 import CertificatesTab from './portfolio/CertificatesTab.vue';
 import TechStackTab from './portfolio/TechStackTab.vue';
+import { completedProjects } from '../data/completedProjects.js';
 
 const { t } = useI18n();
 const activeTab = ref('projects');
@@ -28,6 +30,7 @@ const publicCertificates = computed(() => {
 
 const tabs = [
   { id: 'projects', label: 'portfolio.tabs.projects', icon: Code2, count: computed(() => projectsFromDB.value.length) },
+  { id: 'completed', label: 'portfolio.tabs.completed', icon: Globe, count: computed(() => completedProjects.length) },
   { id: 'certificates', label: 'portfolio.tabs.certificates', icon: Trophy, count: computed(() => publicCertificates.value.length) },
   { id: 'tech', label: 'portfolio.tabs.tech', icon: Layers, count: computed(() => techStack.value.length) },
 ];
@@ -323,7 +326,7 @@ const githubStats = computed(() => {
           :visible-once="{ opacity: 1, y: 0, transition: { duration: 600, delay: 150 } }"
           class="mb-12"
       >
-        <div class="inline-flex w-full sm:w-auto p-1 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl shadow-sm dark:shadow-none">
+        <div class="inline-flex flex-wrap sm:flex-nowrap w-full sm:w-auto p-1 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl shadow-sm dark:shadow-none">
           <button
               v-for="tab in tabs"
               :key="tab.id"
@@ -359,6 +362,10 @@ const githubStats = computed(() => {
             v-if="activeTab === 'projects'"
             :projectsData="projectsData"
             :isLoading="isLoadingProjects"
+        />
+
+        <CompletedProjectsTab
+            v-else-if="activeTab === 'completed'"
         />
 
         <CertificatesTab

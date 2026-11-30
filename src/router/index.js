@@ -14,7 +14,12 @@ const routes = [
         meta: { requiresAuth: true }
     },
     {
-        path: '/:lang(en|id|jp|kr|zh|es)?',
+        path: '/project/:slug',
+        name: 'ProjectDetail',
+        component: () => import('../views/ProjectDetail.vue')
+    },
+    {
+        path: '/:lang(en|id|jp|kr|zh|es|ar)?',
         name: 'Home',
         component: () => import('../views/Home.vue')
     },

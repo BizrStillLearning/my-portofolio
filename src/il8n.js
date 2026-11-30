@@ -71,6 +71,7 @@ export const messages = {
       title_part2: 'Portfolio',
       tabs: {
         projects: 'Projects',
+        completed: 'Built Projects',
         certificates: 'Certificates',
         tech: 'Technologies'
       },
@@ -102,6 +103,50 @@ export const messages = {
         source_note: 'Language data is calculated directly from public repositories',
         empty: 'No language data found.',
         footer_note: 'Percentages are calculated from total code bytes per language across all public repositories.'
+      },
+      completed_projects: {
+        live_preview: 'Live Preview',
+        view_detail: 'Project Details',
+        back_to_portfolio: 'Back to Portfolio',
+        live_badge: 'Live Production',
+        overview_title: 'Project Overview',
+        highlights_title: 'Key Highlights',
+        info_title: 'Project Info',
+        role_label: 'Role',
+        year_label: 'Year',
+        domain_label: 'Domain',
+        toggle_iframe: 'Interactive Preview',
+        toggle_screenshot: 'Static Preview',
+        other_project: 'Other Project',
+        not_found: 'Project not found.',
+        items: {
+          kaizen: {
+            title: 'Official Website of PK IMM Kaizen',
+            category: 'Organization Website',
+            role: 'Fullstack Web Developer',
+            short_desc: 'Official digital platform and information portal for PK IMM Kaizen, presenting organizational profiles, news, and cadre activities.',
+            full_desc: 'The Official Website of PK IMM Kaizen is built as a centralized digital hub for organizational information, member engagement, and activity publications. Designed with a responsive layout and clean navigation so visitors and members can easily access updates from any device.',
+            highlights: [
+              'Official organizational profile and vision-mission presentation',
+              'Structured information portal for articles, news, and announcements',
+              'Responsive design optimized for both desktop and mobile browsers',
+              'Fast loading performance and search-engine friendly structure'
+            ]
+          },
+          himatifa: {
+            title: 'Official Website of Himpunan Mahasiswa Informatika',
+            category: 'Student Association Website',
+            role: 'Fullstack Web Developer',
+            short_desc: 'Official web portal for the Informatics Student Association (HIMATIFA), showcasing programs, divisions, and student community updates.',
+            full_desc: 'The Official Website of Himpunan Mahasiswa Informatika (HIMATIFA) serves as the primary digital identity and communication platform for Informatics students. It highlights organizational structure, work programs, events, and student resources in a modern, accessible interface.',
+            highlights: [
+              'Complete showcase of association structure, divisions, and work programs',
+              'Event & activity information hub for Informatics students',
+              'Modern responsive UI with intuitive navigation across devices',
+              'Deployed live on production domain himatifa.or.id'
+            ]
+          }
+        }
       }
     },
     skills: {
@@ -205,6 +250,7 @@ export const messages = {
       title_part2: 'Saya',
       tabs: {
         projects: 'Proyek',
+        completed: 'Proyek Dibuat',
         certificates: 'Sertifikat',
         tech: 'Teknologi'
       },
@@ -236,6 +282,50 @@ export const messages = {
         source_note: 'Data bahasa dihitung langsung dari repositori publik',
         empty: 'Tidak ada data bahasa yang ditemukan.',
         footer_note: 'Persentase dihitung dari jumlah byte kode per bahasa di seluruh repositori publik.'
+      },
+      completed_projects: {
+        live_preview: 'Live Preview',
+        view_detail: 'Detail Proyek',
+        back_to_portfolio: 'Kembali ke Portofolio',
+        live_badge: 'Live Production',
+        overview_title: 'Ringkasan Proyek',
+        highlights_title: 'Fitur & Poin Utama',
+        info_title: 'Informasi Proyek',
+        role_label: 'Peran',
+        year_label: 'Tahun',
+        domain_label: 'Domain',
+        toggle_iframe: 'Pratinjau Interaktif',
+        toggle_screenshot: 'Pratinjau Gambar',
+        other_project: 'Proyek Lainnya',
+        not_found: 'Proyek tidak ditemukan.',
+        items: {
+          kaizen: {
+            title: 'Website Resmi PK IMM Kaizen',
+            category: 'Website Organisasi',
+            role: 'Fullstack Web Developer',
+            short_desc: 'Platform digital dan portal informasi resmi PK IMM Kaizen yang menyajikan profil organisasi, berita, dan publikasi kegiatan kader.',
+            full_desc: 'Website Resmi PK IMM Kaizen dibangun sebagai pusat informasi digital organisasi, media publikasi kegiatan, serta sarana komunikasi bagi kader dan masyarakat umum. Dirancang dengan tata letak responsif dan navigasi yang bersih agar mudah diakses dari berbagai perangkat.',
+            highlights: [
+              'Penyajian profil resmi organisasi, visi, misi, dan struktur kepengurusan',
+              'Portal informasi terstruktur untuk artikel, berita, dan pengumuman kegiatan',
+              'Desain responsif yang nyaman diakses melalui desktop maupun smartphone',
+              'Performa cepat dan struktur halaman yang ramah mesin pencari (SEO)'
+            ]
+          },
+          himatifa: {
+            title: 'Website Resmi Himpunan Mahasiswa Informatika',
+            category: 'Website Himpunan Mahasiswa',
+            role: 'Fullstack Web Developer',
+            short_desc: 'Portal web resmi Himpunan Mahasiswa Informatika (HIMATIFA) untuk informasi program kerja, divisi, dan kegiatan mahasiswa.',
+            full_desc: 'Website Resmi Himpunan Mahasiswa Informatika (HIMATIFA) hadir sebagai identitas digital dan pusat informasi bagi mahasiswa Informatika. Menampilkan struktur organisasi, program kerja unggulan, dokumentasi acara, dan informasi penting himpunan dalam antarmuka modern.',
+            highlights: [
+              'Menampilkan struktur kepengurusan, divisi, dan program kerja himpunan',
+              'Pusat informasi acara, pengumuman, dan kegiatan mahasiswa Informatika',
+              'Antarmuka modern dan responsif dengan navigasi yang mudah dipahami',
+              'Tayang secara aktif pada domain resmi himatifa.or.id'
+            ]
+          }
+        }
       }
     },
     skills: {
@@ -339,6 +429,7 @@ export const messages = {
       title_part2: 'أعمالي',
       tabs: {
         projects: 'المشاريع',
+        completed: 'مشاريع منجزة',
         certificates: 'الشهادات',
         tech: 'التقنيات'
       },
@@ -370,6 +461,50 @@ export const messages = {
         source_note: 'يتم احتساب بيانات اللغات مباشرة من المستودعات العامة',
         empty: 'لم يتم العثور على بيانات لغات.',
         footer_note: 'تُحسب النسب المئوية من إجمالي حجم الكود لكل لغة عبر جميع المستودعات العامة.'
+      },
+      completed_projects: {
+        live_preview: 'معاينة مباشرة',
+        view_detail: 'تفاصيل المشروع',
+        back_to_portfolio: 'العودة إلى المعرض',
+        live_badge: 'متاح على الإنترنت',
+        overview_title: 'نظرة عامة على المشروع',
+        highlights_title: 'أبرز المميزات',
+        info_title: 'معلومات المشروع',
+        role_label: 'الدور',
+        year_label: 'السنة',
+        domain_label: 'النطاق',
+        toggle_iframe: 'معاينة تفاعلية',
+        toggle_screenshot: 'معاينة الصورة',
+        other_project: 'مشروع آخر',
+        not_found: 'لم يتم العثور على المشروع.',
+        items: {
+          kaizen: {
+            title: 'الموقع الرسمي لـ PK IMM Kaizen',
+            category: 'موقع منظمة',
+            role: 'مطور ويب شامل',
+            short_desc: 'المنصة الرقمية وبوابة المعلومات الرسمية لـ PK IMM Kaizen لعرض ملف المنظمة والأخبار والأنشطة.',
+            full_desc: 'تم بناء الموقع الرسمي لـ PK IMM Kaizen كمركز رقمي متكامل لمعلومات المنظمة ونشر الأنشطة والتواصل مع الأعضاء والجمهور، مع تصميم متجاوب وتنقل سلس عبر جميع الأجهزة.',
+            highlights: [
+              'عرض الملف الرسمي للمنظمة والرؤية والرسالة والهيكل التنظيمي',
+              'بوابة معلومات منظمة للمقالات والأخبار والإعلانات',
+              'تصميم متجاوب يعمل بسلاسة على أجهزة الكمبيوتر والهواتف',
+              'أداء سريع وبنية صفحات صديقة لمحركات البحث'
+            ]
+          },
+          himatifa: {
+            title: 'الموقع الرسمي لجمعية طلاب المعلوماتية (HIMATIFA)',
+            category: 'موقع جمعية طلابية',
+            role: 'مطور ويب شامل',
+            short_desc: 'البوابة الإلكترونية الرسمية لجمعية طلاب المعلوماتية (HIMATIFA) لعرض البرامج والأقسام وفعاليات الطلاب.',
+            full_desc: 'يمثل الموقع الرسمي لجمعية طلاب المعلوماتية (HIMATIFA) الهوية الرقمية الرئيسية ومركز المعلومات لطلاب المعلوماتية، حيث يعرض الهيكل الإداري وبرامج العمل والفعاليات في واجهة عصرية.',
+            highlights: [
+              'عرض شامل لهيكل الجمعية والأقسام وبرامج العمل',
+              'مركز معلومات للفعاليات والإعلانات والأنشطة الطلابية',
+              'واجهة مستخدم حديثة ومتجاوبة وسهلة التصفح',
+              'منشور ويعمل مباشرة على النطاق الرسمي himatifa.or.id'
+            ]
+          }
+        }
       }
     },
     skills: {
@@ -473,6 +608,7 @@ export const messages = {
       title_part2: 'Portafolio',
       tabs: {
         projects: 'Proyectos',
+        completed: 'Proyectos Creados',
         certificates: 'Certificados',
         tech: 'Tecnología'
       },
@@ -504,6 +640,50 @@ export const messages = {
         source_note: 'Los datos de lenguajes se calculan directamente desde repositorios públicos',
         empty: 'No se encontraron datos de lenguajes.',
         footer_note: 'Los porcentajes se calculan a partir de los bytes de código por lenguaje en todos los repositorios públicos.'
+      },
+      completed_projects: {
+        live_preview: 'Vista en Vivo',
+        view_detail: 'Detalles del Proyecto',
+        back_to_portfolio: 'Volver al Portafolio',
+        live_badge: 'En Producción',
+        overview_title: 'Resumen del Proyecto',
+        highlights_title: 'Puntos Clave',
+        info_title: 'Información del Proyecto',
+        role_label: 'Rol',
+        year_label: 'Año',
+        domain_label: 'Dominio',
+        toggle_iframe: 'Vista Interactiva',
+        toggle_screenshot: 'Vista Estática',
+        other_project: 'Otro Proyecto',
+        not_found: 'Proyecto no encontrado.',
+        items: {
+          kaizen: {
+            title: 'Sitio Web Oficial de PK IMM Kaizen',
+            category: 'Sitio Web Organizacional',
+            role: 'Desarrollador Fullstack',
+            short_desc: 'Plataforma digital y portal oficial de PK IMM Kaizen que presenta el perfil organizacional, noticias y actividades.',
+            full_desc: 'El Sitio Web Oficial de PK IMM Kaizen funciona como un centro digital para información institucional, publicación de actividades y comunicación con sus miembros, diseñado con una interfaz responsiva y navegación clara.',
+            highlights: [
+              'Presentación oficial del perfil, visión, misión y estructura organizacional',
+              'Portal estructurado para artículos, noticias y anuncios',
+              'Diseño responsivo optimizado para escritorio y dispositivos móviles',
+              'Carga rápida y estructura optimizada para SEO'
+            ]
+          },
+          himatifa: {
+            title: 'Sitio Web Oficial de Himpunan Mahasiswa Informatika',
+            category: 'Sitio Web de Asociación Estudiantil',
+            role: 'Desarrollador Fullstack',
+            short_desc: 'Portal web oficial de la Asociación de Estudiantes de Informática (HIMATIFA) con programas, divisiones y eventos.',
+            full_desc: 'El Sitio Web Oficial de Himpunan Mahasiswa Informatika (HIMATIFA) es la identidad digital y centro informativo principal para estudiantes de Informática, mostrando programas de trabajo y eventos en una interfaz moderna.',
+            highlights: [
+              'Exhibición completa de la estructura, divisiones y programas de trabajo',
+              'Centro de información sobre eventos y actividades estudiantiles',
+              'Interfaz moderna, responsiva e intuitiva en todo tipo de pantallas',
+              'Publicado en producción bajo el dominio himatifa.or.id'
+            ]
+          }
+        }
       }
     },
     skills: {
@@ -607,6 +787,7 @@ export const messages = {
       title_part2: 'ポートフォリオ',
       tabs: {
         projects: 'プロジェクト',
+        completed: '制作実績',
         certificates: '証明書',
         tech: '技術スタック'
       },
@@ -638,6 +819,50 @@ export const messages = {
         source_note: '言語データは公開リポジトリから直接集計されています',
         empty: '言語データが見つかりません。',
         footer_note: '割合はすべての公開リポジトリにおける言語ごとのコードバイト数から計算されています。'
+      },
+      completed_projects: {
+        live_preview: 'ライブプレビュー',
+        view_detail: 'プロジェクト詳細',
+        back_to_portfolio: 'ポートフォリオに戻る',
+        live_badge: '公開中',
+        overview_title: 'プロジェクト概要',
+        highlights_title: '主な特徴',
+        info_title: 'プロジェクト情報',
+        role_label: '担当',
+        year_label: '公開年',
+        domain_label: 'ドメイン',
+        toggle_iframe: 'インタラクティブ表示',
+        toggle_screenshot: '画像プレビュー',
+        other_project: '他のプロジェクト',
+        not_found: 'プロジェクトが見つかりません。',
+        items: {
+          kaizen: {
+            title: 'PK IMM Kaizen 公式ウェブサイト',
+            category: '団体公式サイト',
+            role: 'フルスタックWeb開発者',
+            short_desc: 'PK IMM Kaizenの公式デジタルプラットフォームおよび情報ポータル。団体概要、ニュース、活動記録を発信します。',
+            full_desc: 'PK IMM Kaizen公式ウェブサイトは、団体の情報発信、活動公開、メンバーとの連携を支える中心的なWebポータルとして構築されました。どの端末からも見やすいレスポンシブ設計を採用しています。',
+            highlights: [
+              '団体プロフィール・理念・組織体制の分かりやすい掲載',
+              '記事・ニュース・お知らせを整理した情報ポータル',
+              'PCおよびスマートフォンに最適化されたレスポンシブデザイン',
+              '高速な読み込みと検索エンジンに配慮したページ構造'
+            ]
+          },
+          himatifa: {
+            title: '情報工学学生協会（HIMATIFA）公式ウェブサイト',
+            category: '学生団体公式サイト',
+            role: 'フルスタックWeb開発者',
+            short_desc: '情報工学学生協会（HIMATIFA）の公式Webポータル。活動プログラム、部門紹介、学生向け情報を掲載。',
+            full_desc: 'Himpunan Mahasiswa Informatika（HIMATIFA）公式ウェブサイトは、情報工学科の学生に向けた公式デジタル窓口です。組織構成や年間プログラム、イベント情報をモダンなUIで提供しています。',
+            highlights: [
+              '協会の組織構成・各部門・活動プログラムの網羅的な紹介',
+              'イベントや学生向けアナウンスの集約ハブ',
+              '直感的なナビゲーションを備えたモダンでレスポンシブなUI',
+              '本番ドメイン himatifa.or.id にて公開運用中'
+            ]
+          }
+        }
       }
     },
     skills: {
@@ -741,6 +966,7 @@ export const messages = {
       title_part2: '포트폴리오',
       tabs: {
         projects: '프로젝트',
+        completed: '제작 프로젝트',
         certificates: '자격증',
         tech: '기술 스택'
       },
@@ -772,6 +998,50 @@ export const messages = {
         source_note: '언어 데이터는 공개 저장소에서 직접 계산됩니다',
         empty: '언어 데이터를 찾을 수 없습니다.',
         footer_note: '비율은 모든 공개 저장소의 언어별 코드 바이트 수를 기준으로 계산됩니다.'
+      },
+      completed_projects: {
+        live_preview: '라이브 미리보기',
+        view_detail: '프로젝트 상세',
+        back_to_portfolio: '포트폴리오로 돌아가기',
+        live_badge: '운영 중',
+        overview_title: '프로젝트 개요',
+        highlights_title: '주요 특징',
+        info_title: '프로젝트 정보',
+        role_label: '역할',
+        year_label: '연도',
+        domain_label: '도메인',
+        toggle_iframe: '인터랙티브 미리보기',
+        toggle_screenshot: '이미지 미리보기',
+        other_project: '다른 프로젝트',
+        not_found: '프로젝트를 찾을 수 없습니다.',
+        items: {
+          kaizen: {
+            title: 'PK IMM Kaizen 공식 웹사이트',
+            category: '단체 공식 웹사이트',
+            role: '풀스택 웹 개발자',
+            short_desc: '단체 소개, 소식 및 활동 내용을 전달하는 PK IMM Kaizen의 공식 디지털 포털입니다.',
+            full_desc: 'PK IMM Kaizen 공식 웹사이트는 단체 정보 제공, 활동 게시 및 구성원 소통을 위한 중앙 디지털 허브로 구축되었으며 다양한 기기에서 편리하게 이용할 수 있는 반응형 디자인을 갖추고 있습니다.',
+            highlights: [
+              '단체 소개, 비전·미션 및 조직 구조 안내',
+              '기사, 소식 및 공지사항을 체계적으로 제공하는 정보 포털',
+              '데스크톱과 모바일 모두에 최적화된 반응형 UI',
+              '빠른 로딩 속도와 검색 친화적인 페이지 구조'
+            ]
+          },
+          himatifa: {
+            title: '정보공학 학생회 (HIMATIFA) 공식 웹사이트',
+            category: '학생회 공식 웹사이트',
+            role: '풀스택 웹 개발자',
+            short_desc: '정보공학 학생회(HIMATIFA)의 프로그램, 부서 및 학생 커뮤니티 소식을 전하는 공식 웹 포털입니다.',
+            full_desc: 'Himpunan Mahasiswa Informatika(HIMATIFA) 공식 웹사이트는 정보공학 전공 학생들을 위한 공식 디지털 플랫폼으로, 조직 구성과 주요 사업 및 행사 정보를 현대적인 인터페이스로 제공합니다.',
+            highlights: [
+              '학생회 조직도, 부서 및 주요 사업 프로그램 소개',
+              '정보공학 학생들을 위한 행사 및 공지사항 허브',
+              '직관적인 내비게이션을 갖춘 현대적 반응형 UI',
+              '공식 도메인 himatifa.or.id 에서 실제 서비스 운영 중'
+            ]
+          }
+        }
       }
     },
     skills: {
@@ -875,6 +1145,7 @@ export const messages = {
       title_part2: '作品集',
       tabs: {
         projects: '项目',
+        completed: '已完成项目',
         certificates: '证书',
         tech: '技术栈'
       },
@@ -906,6 +1177,50 @@ export const messages = {
         source_note: '语言数据直接统计自公开代码仓库',
         empty: '未找到语言数据。',
         footer_note: '百分比根据所有公开仓库中各语言的代码字节数计算得出。'
+      },
+      completed_projects: {
+        live_preview: '在线预览',
+        view_detail: '项目详情',
+        back_to_portfolio: '返回作品集',
+        live_badge: '已上线',
+        overview_title: '项目概述',
+        highlights_title: '核心亮点',
+        info_title: '项目信息',
+        role_label: '角色',
+        year_label: '年份',
+        domain_label: '域名',
+        toggle_iframe: '交互式预览',
+        toggle_screenshot: '静态预览',
+        other_project: '其他项目',
+        not_found: '未找到该项目。',
+        items: {
+          kaizen: {
+            title: 'PK IMM Kaizen 官方网站',
+            category: '组织官方网站',
+            role: '全栈 Web 开发人员',
+            short_desc: 'PK IMM Kaizen 的官方数字平台与信息门户，展示组织简介、新闻动态与成员活动。',
+            full_desc: 'PK IMM Kaizen 官方网站旨在作为组织信息发布、活动展示与成员沟通的核心数字门户，采用响应式布局与清晰导航，方便在各种设备上顺畅访问。',
+            highlights: [
+              '清晰展示组织简介、愿景使命与组织架构',
+              '结构化的文章、新闻与公告信息门户',
+              '针对桌面端和移动端优化的响应式设计',
+              '快速加载性能与搜索引擎友好的页面结构'
+            ]
+          },
+          himatifa: {
+            title: '信息学学生会（HIMATIFA）官方网站',
+            category: '学生会官方网站',
+            role: '全栈 Web 开发人员',
+            short_desc: '信息学学生会（HIMATIFA）的官方门户网站，展示工作计划、部门架构与学生活动资讯。',
+            full_desc: 'Himpunan Mahasiswa Informatika（HIMATIFA）官方网站是面向信息学专业学生的主要数字门户，通过现代化的界面展示学生会架构、重点项目与活动公告。',
+            highlights: [
+              '全面展示学生会架构、各部门职能与工作计划',
+              '信息学学生活动与公告的信息中心',
+              '简洁直观、支持多端适配的现代响应式界面',
+              '已正式部署上线于官方域名 himatifa.or.id'
+            ]
+          }
+        }
       }
     },
     skills: {
