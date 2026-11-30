@@ -1,6 +1,9 @@
 <script setup>
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Github, BadgeCheck } from 'lucide-vue-next';
+
+const { t } = useI18n();
 
 const props = defineProps({
   techStack: {
@@ -41,7 +44,7 @@ const maxLevel = computed(() =>
     <template v-else>
       <div v-if="githubProfile" class="flex items-center justify-center gap-2 mb-10 text-sm text-slate-500 dark:text-slate-400">
         <BadgeCheck class="w-4 h-4 text-blue-600 dark:text-blue-400" />
-        <span>Data bahasa dihitung langsung dari repositori publik</span>
+        <span>{{ t('portfolio.tech_tab.source_note') }}</span>
         <a
             :href="githubProfile.html_url"
             target="_blank"
@@ -55,7 +58,7 @@ const maxLevel = computed(() =>
 
       <div v-if="techStack.length === 0" class="py-20 text-center">
         <Github class="w-8 h-8 mx-auto mb-4 text-slate-300 dark:text-slate-700" />
-        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Tidak ada data bahasa yang ditemukan.</p>
+        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ t('portfolio.tech_tab.empty') }}</p>
       </div>
 
       <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -68,7 +71,7 @@ const maxLevel = computed(() =>
             class="group relative rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 dark:hover:border-white/20"
             :class="{ 'ring-1 ring-blue-500/30 border-blue-500/40': tech.level === maxLevel && maxLevel > 0 }"
         >
-          <span class="absolute top-3.5 right-3.5 text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums">
+          <span class="absolute top-3.5 end-3.5 text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums">
             {{ tech.level }}%
           </span>
 
@@ -92,7 +95,7 @@ const maxLevel = computed(() =>
       </div>
 
       <p class="mt-8 text-center text-xs text-slate-400 dark:text-slate-600">
-        Persentase dihitung dari jumlah byte kode per bahasa di seluruh repositori publik.
+        {{ t('portfolio.tech_tab.footer_note') }}
       </p>
     </template>
   </div>

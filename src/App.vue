@@ -1,13 +1,21 @@
 <script setup>
-import { onBeforeMount } from 'vue';
+import { onBeforeMount, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useThemeStore } from "./stores/themeStore.js";
 import { RouterView, useRoute } from 'vue-router';
+import { applyDirection } from './il8n.js';
 
 const themeStore = useThemeStore();
 const route = useRoute();
+const { locale } = useI18n();
 
 onBeforeMount(() => {
   themeStore.applyTheme();
+  applyDirection(locale.value);
+});
+
+watch(locale, (newLocale) => {
+  applyDirection(newLocale);
 });
 </script>
 

@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue';
+import { reactive, ref, computed } from 'vue';
 import { Mail, MapPin, Send, MessageCircle, AlertCircle, CheckCircle2, ArrowUpRight } from 'lucide-vue-next';
 import { useI18n } from 'vue-i18n';
 
@@ -30,7 +30,7 @@ const handleSubmit = () => {
   isSubmitting.value = true;
 
   const waMessage = encodeURIComponent(
-      `Halo Abidzar, saya ${formData.name} (${formData.email}).\n\n${formData.message}`
+      `${t('contact.form.wa_greeting')} ${formData.name} (${formData.email}).\n\n${formData.message}`
   );
 
   setTimeout(() => {
@@ -47,29 +47,29 @@ const handleSubmit = () => {
   }, 800);
 };
 
-const contactInfo = [
+const contactInfo = computed(() => [
   {
     icon: Mail,
-    title: 'Email',
+    title: t('contact.info.email'),
     value: personalInfo.email,
     link: `mailto:${personalInfo.email}`,
     tint: 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
   },
   {
     icon: MessageCircle,
-    title: 'WhatsApp',
+    title: t('contact.info.whatsapp'),
     value: '+62 896-0126-1250',
     link: `https://wa.me/${personalInfo.whatsapp}`,
     tint: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
   },
   {
     icon: MapPin,
-    title: 'Location',
+    title: t('contact.info.location'),
     value: personalInfo.location,
     link: 'https://maps.google.com/?q=-7.2575,112.7521',
     tint: 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
   },
-];
+]);
 </script>
 
 <template>
@@ -187,40 +187,40 @@ const contactInfo = [
             <form @submit.prevent="handleSubmit" class="space-y-5">
               <div class="grid sm:grid-cols-2 gap-5">
                 <div class="space-y-1.5">
-                  <label for="contact-name" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Nama</label>
+                  <label for="contact-name" class="text-xs font-semibold text-slate-600 dark:text-slate-400">{{ t('contact.form.name_label') }}</label>
                   <input
                       id="contact-name"
                       v-model="formData.name"
                       type="text"
                       required
                       :disabled="isSubmitting"
-                      placeholder="Nama kamu"
+                      :placeholder="t('contact.form.name_placeholder')"
                       class="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 disabled:opacity-50"
                   >
                 </div>
                 <div class="space-y-1.5">
-                  <label for="contact-email" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Email</label>
+                  <label for="contact-email" class="text-xs font-semibold text-slate-600 dark:text-slate-400">{{ t('contact.form.email_label') }}</label>
                   <input
                       id="contact-email"
                       v-model="formData.email"
                       type="email"
                       required
                       :disabled="isSubmitting"
-                      placeholder="nama@email.com"
+                      :placeholder="t('contact.form.email_placeholder')"
                       class="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 disabled:opacity-50"
                   >
                 </div>
               </div>
 
               <div class="space-y-1.5">
-                <label for="contact-message" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Pesan</label>
+                <label for="contact-message" class="text-xs font-semibold text-slate-600 dark:text-slate-400">{{ t('contact.form.message_label') }}</label>
                 <textarea
                     id="contact-message"
                     v-model="formData.message"
                     required
                     rows="5"
                     :disabled="isSubmitting"
-                    placeholder="Ceritakan project, kolaborasi, atau sekadar menyapa..."
+                    :placeholder="t('contact.form.message_placeholder')"
                     class="w-full resize-none rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 disabled:opacity-50"
                 ></textarea>
               </div>
@@ -228,10 +228,10 @@ const contactInfo = [
               <div class="h-5">
                 <transition name="fade">
                   <div v-if="isError" class="flex items-center gap-2 text-rose-600 dark:text-rose-400 text-xs font-medium">
-                    <AlertCircle class="w-4 h-4" /> Lengkapi semua kolom dulu ya.
+                    <AlertCircle class="w-4 h-4" /> {{ t('contact.form.error_empty') }}
                   </div>
                   <div v-else-if="isSuccess" class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
-                    <CheckCircle2 class="w-4 h-4" /> Berhasil — membuka WhatsApp...
+                    <CheckCircle2 class="w-4 h-4" /> {{ t('contact.form.success_wa') }}
                   </div>
                 </transition>
               </div>
@@ -243,12 +243,12 @@ const contactInfo = [
               >
                 <div v-if="isSubmitting" class="h-4 w-4 rounded-full border-2 border-white/30 dark:border-slate-900/30 border-t-white dark:border-t-slate-900 animate-spin"></div>
                 <Send v-else class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                {{ isSubmitting ? 'Memproses...' : t('contact.send_btn') }}
+                {{ isSubmitting ? t('contact.form.submitting') : t('contact.send_btn') }}
               </button>
 
               <p class="flex items-center justify-center gap-1.5 text-center text-xs text-slate-400 dark:text-slate-600">
                 <MessageCircle class="w-3.5 h-3.5" />
-                Pesan akan diarahkan ke WhatsApp — balasan biasanya cepat.
+                {{ t('contact.form.wa_note') }}
               </p>
             </form>
           </div>

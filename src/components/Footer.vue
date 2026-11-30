@@ -63,7 +63,7 @@ const scrollToSection = (e, href) => {
         </div>
 
         <div>
-          <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-10 text-slate-400 dark:text-slate-500">{{ t('portfolio.tabs.tech') || 'NAVIGASI' }}</h4>
+          <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-10 text-slate-400 dark:text-slate-500">{{ t('footer.navigation') }}</h4>
           <ul class="space-y-5">
             <li v-for="item in quickLinks" :key="item.key">
               <a
@@ -97,7 +97,7 @@ const scrollToSection = (e, href) => {
         </div>
 
         <div>
-          <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-10 text-slate-400 dark:text-slate-500 italic">IKUTI SAYA</h4>
+          <h4 class="text-[11px] font-black uppercase tracking-[0.3em] mb-10 text-slate-400 dark:text-slate-500 italic">{{ t('footer.follow_me') }}</h4>
           <div class="grid grid-cols-2 gap-3">
             <a
                 v-for="social in socialLinks"
@@ -119,11 +119,11 @@ const scrollToSection = (e, href) => {
       <div class="pt-12 border-t border-slate-200 dark:border-white/5">
         <div class="flex flex-col lg:flex-row justify-between items-center gap-8">
           <div class="text-slate-500 dark:text-slate-500 text-[10px] font-black tracking-[0.3em] uppercase">
-            © {{ currentYear }} KAIZER<span class="text-blue-600">DEV</span>. ALL RIGHTS RESERVED.
+            © {{ currentYear }} KAIZER<span class="text-blue-600">DEV</span>. {{ t('footer.rights') }}
           </div>
           <div class="flex items-center gap-8">
-            <a href="#" class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-blue-600 transition-colors">Privacy</a>
-            <a href="#" class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-blue-600 transition-colors">Terms</a>
+            <a href="#" class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-blue-600 transition-colors">{{ t('footer.privacy') }}</a>
+            <a href="#" class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-blue-600 transition-colors">{{ t('footer.terms') }}</a>
           </div>
         </div>
       </div>

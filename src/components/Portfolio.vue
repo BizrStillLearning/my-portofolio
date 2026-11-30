@@ -225,10 +225,10 @@ const githubStats = computed(() => {
   if (!githubProfile.value) return [];
   const p = githubProfile.value;
   return [
-    { icon: BookOpen, label: 'Repositories', value: p.public_repos },
-    { icon: Users, label: 'Followers', value: p.followers },
-    { icon: GitFork, label: 'Following', value: p.following },
-    { icon: Star, label: 'Gists', value: p.public_gists }
+    { icon: BookOpen, label: t('portfolio.stats.repos'), value: p.public_repos },
+    { icon: Users, label: t('portfolio.stats.followers'), value: p.followers },
+    { icon: GitFork, label: t('portfolio.stats.following'), value: p.following },
+    { icon: Star, label: t('portfolio.stats.gists'), value: p.public_gists }
   ].filter(s => typeof s.value === 'number');
 });
 </script>

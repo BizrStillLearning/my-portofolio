@@ -1,5 +1,8 @@
 <script setup>
 import { Star, Clock3, GitCommitVertical, Github, ChevronRight } from 'lucide-vue-next';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 defineProps({
   projectsData: {
@@ -36,7 +39,7 @@ defineProps({
 
     <div v-else-if="projectsData.length === 0" class="py-20 text-center">
       <Github class="w-8 h-8 mx-auto mb-4 text-slate-300 dark:text-slate-700" />
-      <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Belum ada repositori publik di GitHub.</p>
+      <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ t('portfolio.projects_tab.empty') }}</p>
     </div>
 
     <div v-else class="grid md:grid-cols-2 gap-6">
@@ -97,7 +100,7 @@ defineProps({
         <div v-if="project.timeline.length > 0" class="mb-6 rounded-xl border border-slate-100 dark:border-white/5 bg-slate-50 dark:bg-white/[0.02] px-4 py-3.5">
           <div class="flex items-center gap-1.5 mb-3">
             <Clock3 class="w-3.5 h-3.5 text-slate-400" />
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Timeline</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ t('portfolio.projects_tab.timeline') }}</span>
           </div>
           <div class="space-y-2.5">
             <div v-for="(log, lIdx) in project.timeline.slice(-2)" :key="lIdx" class="flex items-start gap-2.5">
@@ -119,8 +122,8 @@ defineProps({
               class="group/link inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 transition-colors hover:text-blue-600 dark:hover:text-blue-400"
           >
             <Github class="w-4 h-4 transition-transform duration-200 group-hover/link:-rotate-12" />
-            Lihat Repositori
-            <ChevronRight class="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-0.5" />
+            {{ t('portfolio.projects_tab.view_repo') }}
+            <ChevronRight class="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-0.5 rtl:rotate-180 rtl:group-hover/link:-translate-x-0.5" />
           </a>
         </div>
       </div>

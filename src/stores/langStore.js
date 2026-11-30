@@ -1,31 +1,20 @@
 import { defineStore } from 'pinia';
-
-import en from '../locales/en.json';
-import id from '../locales/id.json';
-import jp from '../locales/jp.json';
-import kr from '../locales/kr.json';
-import es from '../locales/es.json';
-import zh from '../locales/zh.json';
+import { messages, applyDirection } from '../il8n.js';
 
 export const useLangStore = defineStore('language', {
     state: () => ({
-        currentLang: localStorage.getItem('user_lang') || 'EN',
-        messages: {
-            EN: en,
-            ID: id,
-            JP: jp,
-            KR: kr,
-            ES: es,
-            ZH: zh
-        }
+        currentLang: (localStorage.getItem('user_lang') || 'en').toLowerCase(),
+        messages
     }),
     getters: {
-        t: (state) => state.messages[state.currentLang]
+        t: (state) => state.messages[state.currentLang] || state.messages.en
     },
     actions: {
         setLanguage(lang) {
-            this.currentLang = lang;
-            localStorage.setItem('user_lang', lang);
+            const normalized = (lang || 'en').toLowerCase();
+            this.currentLang = normalized;
+            localStorage.setItem('user_lang', normalized);
+            applyDirection(normalized);
         }
     }
 });

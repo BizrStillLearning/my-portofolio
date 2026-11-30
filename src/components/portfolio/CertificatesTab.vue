@@ -97,25 +97,25 @@ const isPdf = (url) => {
 
     <div v-if="!isLoading && certificatesData.length > 0" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
       <div class="relative w-full sm:w-72">
-        <Search class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+        <Search class="w-4 h-4 absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
         <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari sertifikat atau issuer..."
-            class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-900 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 transition-all"
+            :placeholder="t('portfolio.certificates_tab.search_placeholder')"
+            class="w-full ps-10 pe-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-900 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 transition-all"
         />
       </div>
 
       <div class="relative w-full sm:w-44">
-        <ArrowUpDown class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+        <ArrowUpDown class="w-3.5 h-3.5 absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
         <select
             v-model="sortOrder"
-            class="w-full appearance-none pl-10 pr-8 py-2.5 text-sm font-medium rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 cursor-pointer transition-all"
+            class="w-full appearance-none ps-10 pe-8 py-2.5 text-sm font-medium rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 cursor-pointer transition-all"
         >
-          <option value="newest">Terbaru dulu</option>
-          <option value="oldest">Terlama dulu</option>
+          <option value="newest">{{ t('portfolio.certificates_tab.sort_newest') }}</option>
+          <option value="oldest">{{ t('portfolio.certificates_tab.sort_oldest') }}</option>
         </select>
-        <svg class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        <svg class="w-3.5 h-3.5 absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
       </div>
     </div>
 
@@ -135,20 +135,20 @@ const isPdf = (url) => {
     <div v-else-if="certificatesData.length === 0" class="py-20 text-center">
       <ShieldCheck class="w-10 h-10 mx-auto mb-4 text-slate-300 dark:text-slate-700" />
       <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
-        Belum ada sertifikat publik yang ditampilkan.
+        {{ t('portfolio.certificates_tab.empty') }}
       </p>
     </div>
 
     <!-- Empty State if search yields no results -->
     <div v-else-if="filteredAndSortedCerts.length === 0" class="py-16 text-center">
       <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
-        Tidak ada sertifikat yang cocok dengan "<span class="text-slate-900 dark:text-white font-semibold">{{ searchQuery }}</span>".
+        {{ t('portfolio.certificates_tab.no_match_prefix') }} "<span class="text-slate-900 dark:text-white font-semibold">{{ searchQuery }}</span>".
       </p>
       <button
           @click="searchQuery = ''"
           class="mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
       >
-        Hapus pencarian
+        {{ t('portfolio.certificates_tab.clear_search') }}
       </button>
     </div>
 
@@ -165,7 +165,7 @@ const isPdf = (url) => {
         <div class="relative h-40 shrink-0 overflow-hidden border-b border-slate-100 dark:border-white/5 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
           <div v-if="isPdf(cert.image)" class="flex flex-col items-center gap-2 transition-transform duration-500 group-hover:scale-105">
             <FileText class="w-9 h-9 text-blue-500/60" />
-            <span class="text-[11px] font-semibold text-slate-400">PDF Document</span>
+            <span class="text-[11px] font-semibold text-slate-400">{{ t('portfolio.certificates_tab.pdf_doc') }}</span>
           </div>
           <img
               v-else

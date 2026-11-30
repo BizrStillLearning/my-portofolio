@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter, useRoute } from 'vue-router';
 import { useThemeStore } from '../stores/themeStore';
+import { applyDirection } from '../il8n.js';
 import {
   Menu,
   X,
@@ -69,6 +70,7 @@ const observer = new IntersectionObserver((entries) => {
 const changeLang = (newLang) => {
   locale.value = newLang;
   localStorage.setItem('user_lang', newLang);
+  applyDirection(newLang);
   isLangOpen.value = false;
   isOpen.value = false;
 };
@@ -170,7 +172,7 @@ onUnmounted(() => {
               v-motion
               :initial="{ opacity: 0, y: -10, scale: 0.95 }"
               :enter="{ opacity: 1, y: 0, scale: 1 }"
-              class="absolute top-full right-0 mt-3 w-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden z-[110]"
+              class="absolute top-full end-0 mt-3 w-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden z-[110]"
           >
             <button
                 v-for="lang in languages"
@@ -202,7 +204,7 @@ onUnmounted(() => {
             :hovered="{ scale: 1.1 }"
             :active="{ scale: 0.9 }"
             class="hidden sm:flex p-2.5 rounded-full bg-blue-600 text-white border border-blue-500 shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition-all items-center justify-center cursor-pointer"
-            title="Admin Access Control"
+            :title="t('nav.admin_tooltip')"
         >
           <UserCheck class="w-5 h-5" />
         </button>
@@ -246,12 +248,12 @@ onUnmounted(() => {
               class="flex items-center justify-center gap-3 px-4 py-4 mt-2 font-black uppercase tracking-widest text-[11px] bg-blue-600 text-white rounded-2xl shadow-xl shadow-blue-500/20 cursor-pointer"
           >
             <UserCheck class="w-4 h-4" />
-            Admin Control Hub
+            {{ t('nav.admin_hub') }}
           </button>
 
           <div class="mt-4 pt-4 border-t border-slate-200 dark:border-white/10">
             <p class="text-[10px] uppercase font-black tracking-widest text-slate-400 mb-4 px-2">
-              Select Language
+              {{ t('nav.select_language') }}
             </p>
             <div class="grid grid-cols-3 gap-2">
               <button

@@ -94,9 +94,9 @@ const handleDownloadCV = () => {
   } else {
     Swal.fire({
       icon: 'info',
-      title: 'Sedang Diperbarui',
-      text: 'Dokumen CV saat ini sedang dalam tahap pembaruan. Silakan periksa kembali beberapa saat lagi!',
-      confirmButtonText: 'Mengerti',
+      title: t('hero.cv_updating_title'),
+      text: t('hero.cv_updating_text'),
+      confirmButtonText: t('hero.cv_updating_btn'),
       confirmButtonColor: '#2563EB',
       background: themeStore.isDark ? '#020617' : '#ffffff',
       color: themeStore.isDark ? '#f8fafc' : '#0f172a',
@@ -243,7 +243,7 @@ const profileData = {
 
     <div class="relative z-10 mx-auto w-full max-w-6xl px-6">
       <div class="flex flex-col-reverse lg:flex-row items-center gap-14 lg:gap-20">
-        <div class="w-full lg:w-3/5 lg:text-left text-center">
+        <div class="w-full lg:w-3/5 lg:text-start text-center">
           <h1
               v-motion
               :initial="{ opacity: 0, y: 24 }"
@@ -287,7 +287,7 @@ const profileData = {
                 class="group relative w-full sm:w-auto px-7 py-3.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-semibold text-sm tracking-wide transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
             >
               {{ t('hero.projects_btn') }}
-              <ChevronRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ChevronRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
               <span class="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/10 dark:ring-black/10"></span>
             </button>
             <button
@@ -322,7 +322,7 @@ const profileData = {
             >
               <component :is="social.icon" class="w-4 h-4 shrink-0" />
 
-              <span class="text-xs font-medium whitespace-nowrap overflow-hidden transition-all duration-300 ease-out max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-2.5">
+              <span class="text-xs font-medium whitespace-nowrap overflow-hidden transition-all duration-300 ease-out max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ms-2.5">
       {{ social.label }}
     </span>
             </a>
